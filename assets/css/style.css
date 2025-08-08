@@ -1,0 +1,125 @@
+body {
+    font-family: 'Cairo', Tahoma, Arial, sans-serif;
+    background: #fff;
+    color: #a00000;
+    margin: 0;
+}
+
+/* ألوان رئيسية */
+.bg-main { background-color: #a00000 !important; }
+.text-main { color: #a00000 !important; }
+.border-main { border-color: #a00000 !important; }
+
+/* أزرار */
+.btn-main {
+    background: #a00000 !important;
+    color: #fff !important;
+    border: none;
+}
+.btn-main:hover { background: #8B0000 !important; }
+
+/* الحقول */
+input, textarea, select {
+    border: 1px solid #a00000 !important;
+    color: #a00000 !important;
+}
+input:focus, textarea:focus, select:focus {
+    border-color: #8B0000 !important;
+    box-shadow: 0 0 0 2px rgba(160, 0, 0, 0.3);
+}
+
+/* القوائم */
+ul li { margin-bottom: 10px; }
+
+/* الفوتر */
+footer { font-size: 14px; }
+body {
+    font-family: 'Cairo', Tahoma, Arial, sans-serif;
+    background: #fff;
+    color: #333;
+    line-height: 1.8;
+}
+
+/* الألوان الأساسية */
+.bg-main { background-color: #a00000 !important; }
+.text-main { color: #a00000 !important; }
+.border-main { border-color: #a00000 !important; }
+
+/* الروابط في النافبار */
+header nav a {
+    transition: color 0.3s ease;
+}
+header nav a:hover,
+header nav a.active {
+    color: #FFD700 !important; /* لون ذهبي عند التمرير أو الصفحة الحالية */
+}
+
+/* قسم من نحن */
+.about-section p {
+    font-size: 1.05rem;
+}
+.about-section blockquote {
+    font-size: 1.1rem;
+    font-style: italic;
+    border-right: 5px solid #a00000;
+    padding-right: 15px;
+    color: #a00000;
+}
+
+/* الصورة */
+.about-section img {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.about-section img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* الفوتر */
+footer {
+    font-size: 0.9rem;
+}
+/* تصميم البطاقات */
+.product-card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card img {
+    height: 230px;
+    object-fit: cover;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* عنوان المنتجات */
+.products-section h2 span {
+    font-weight: bold;
+}
+
+/* نصوص البطاقة */
+.product-card .card-title {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.product-card .card-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+.btn-main {
+    background-color: #c0392b;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-main:hover {
+    background-color: #a93226;
+    color: #fff;
+}

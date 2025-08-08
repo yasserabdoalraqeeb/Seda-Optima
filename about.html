@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>من نحن | Seda Optima</title>
+
+  <!-- خط Cairo -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap RTL -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome لأيقونات -->
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    integrity="sha512-papb6rFJ9+qIBv1LP9qkV+LF9nRPSa1hwZjzW9Vz2lfR0U8vMPzWc4uyczkxx2rKE0YZyQK7p/h2+6j7D1XQVA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <style>
+        :root {
+      --main-color: #a00000;
+      --main-color-light: #ffd700;
+      --shadow-color: rgba(160, 0, 0, 0.25);
+    }
+    body {
+        
+      font-family: 'AlHurrTxt-Light', sans-serif;
+      background: #fff;
+      color: #333;
+      line-height: 1.8;
+      direction: rtl;
+      margin: 0;
+
+      padding-top: 62px;
+    }
+    /* الهيدر */
+    /* الألوان الرئيسية */
+    .bg-main {
+      background-color: var(--main-color) !important;
+    }
+    .text-main {
+      color: var(--main-color) !important;
+    }
+    .border-main {
+      border-color: var(--main-color) !important;
+    }
+
+    /* روابط التنقل */
+     /* مسافة تحت الهيدر حتى لا يختفي المحتوى */
+
+
+  /* تأثير ظل عند التمرير */
+  #main-header {
+    transition: box-shadow 0.3s ease-in-out;
+    z-index: 9999;
+  }
+
+  .sticky-shadow {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  }
+    header nav a {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #fff !important;
+      margin-left: auto;
+      transition: color 0.3s ease;
+    }
+    header nav a:hover,
+    header nav a.active {
+      color: var(--main-color-light) !important;
+    }
+
+    /* محتوى الصفحة */
+    .about-section {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .about-section h2 {
+      color: #a00000;
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 900;
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+    }
+    /* بطاقات الأقسام */
+    .about-card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 20px 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 12px rgba(160,0,0,0.1);
+      transition: box-shadow 0.3s ease;
+    }
+    .about-card:hover {
+      box-shadow: 0 6px 20px rgba(160,0,0,0.2);
+    }
+    .about-icon {
+      font-size: 4.0rem;
+      color: #e4872a;
+      flex-shrink: 0;
+      margin-top:auto;
+      margin-left: 40px;
+      width: 55px;
+      text-align: center;
+    }
+    .about-text {
+      flex: 1;
+      font-size: 1.1rem;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    blockquote {
+      font-style: italic;
+      color: #a00000;
+      border-right: 5px solid #a00000;
+      padding-right: 15px;
+      margin: 40px auto;
+      max-width: 600px;
+      text-align: center;
+      font-size: 1.25rem;
+    }
+
+    /* صورة */
+    .about-image {
+      display: block;
+      max-width: 450px;
+      margin: 30px auto;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(160, 0, 0, 0.25);
+      border: 3px solid #a00000;
+    }
+
+    /* الفوتر */
+    footer {
+      background-color: var(--main-color);
+      color: white;
+      font-family:   sans-serif;
+      text-align: center;
+      padding: 15px 20px;
+      font-size: 1rem;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- رأس الصفحة -->
+  <header id="main-header" class="bg-main fixed-top">
+    <nav class="container navbar navbar-expand-lg navbar-dark">
+      <a class="navbar-brand" href="index.html">Seda Optima</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasMenu"
+        aria-controls="offcanvasMenu"
+        aria-label="قائمة التنقل"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <div class="collapse navbar-collapse justify-content-center">
+        <ul class="navbar-nav gap-3">
+          <li class="nav-item"><a class="nav-link " href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link active" href="about.html">من نحن</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">المنتجات</a></li>
+          <li class="nav-item"><a class="nav-link" href="distributor.html">الموزعون</a></li>
+          <li class="nav-item"><a class="nav-link" href="certificates.html">الشهادات</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </nav>
+  
+    <div
+      class="offcanvas offcanvas-start"
+      tabindex="-1"
+      id="offcanvasMenu"
+      aria-labelledby="offcanvasMenuLabel"
+    >
+      <div class="offcanvas-header bg-main text-white">
+        <h5 class="offcanvas-title" id="offcanvasMenuLabel">القائمة</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="إغلاق"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link " href="index.html" data-bs-dismiss="offcanvas">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link active" href="about.html" data-bs-dismiss="offcanvas">من نحن</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html" data-bs-dismiss="offcanvas">المنتجات</a></li>
+          <li class="nav-item"><a class="nav-link" href="distributor.html" data-bs-dismiss="offcanvas">الموزعون</a></li>
+          <li class="nav-item"><a class="nav-link" href="certificates.html" data-bs-dismiss="offcanvas">الشهادات</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html" data-bs-dismiss="offcanvas">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- محتوى الصفحة -->
+  <section class="container py-5 about-section">
+
+    <h2>من نحن</h2>
+
+    <div class="about-card">
+      <div class="about-icon" title="تأسيس المعمل">
+        <i class="fas fa-industry"></i>
+      </div>
+      <div class="about-text">
+        تأسس <strong>Seda Optima for Biochemical Industries</strong> في عام 2008 كأحد أوائل المشاريع الوطنية الرائدة في صناعة وتوريد الكواشف الكيميائية للمختبرات الطبية والصناعية في اليمن.
+        ومنذ انطلاقته، سعى المعمل إلى تقديم حلول مخبرية فعالة تخدم احتياجات السوق المحلي بجودة موثوقة.
+      </div>
+    </div>
+
+    <div class="about-card">
+      <div class="about-icon" title="البداية والعلامة التجارية">
+        <i class="fas fa-history"></i>
+      </div>
+      <div class="about-text">
+        <strong>البداية والعلامة التجارية الأولى:</strong> بدأنا الإنتاج تحت العلامة التجارية <strong>Bio Nexia</strong>، ثم في عام 2018 أطلقنا العلامة الجديدة <strong>Bio Red</strong> بجودة محسنة.
+      </div>
+    </div>
+
+    <div class="about-card">
+      <div class="about-icon" title="منتجاتنا">
+        <i class="fas fa-vials"></i>
+      </div>
+      <div class="about-text">
+        ينتج المعمل حالياً مجموعة واسعة من المنتجات تشمل: الصبغات المخبرية، الكواشف الكيميائية المتخصصة، المحاليل العيارية، ومواد كيميائية مختلفة للاستخدام الطبي والصناعي.
+      </div>
+    </div>
+
+    <div class="about-card">
+      <div class="about-icon" title="رؤيتنا">
+        <i class="fas fa-eye"></i>
+      </div>
+      <div class="about-text">
+        <strong>رؤيتنا:</strong> توفير بدائل وطنية عالية الجودة، دعم البنية التحتية للمختبرات، وتقليل الاعتماد على الاستيراد الخارجي.
+      </div>
+    </div>
+
+    <blockquote>
+      كل منتج هو التزام بالجودة والثقة لعملائنا
+    </blockquote>
+
+    <img src="assets/images/about-factory.jpg" alt="مصنع Seda Optima" class="about-image img-fluid rounded shadow" />
+
+  </section>
+
+  <!-- تذييل الصفحة -->
+  <footer>
+    <p style="font-size: 0.9rem; margin-bottom: 5px;">
+      جميع الحقوق محفوظة  سيدا أوبتيما للصناعات البيوكيميائية© 2025 
+    </p>
+    <p>
+      <a href="#" style="color: #ffd700; text-decoration: none; margin: 0 10px;">شروط الاستخدام</a> |
+      <a href="#" style="color: #ffd700; text-decoration: none; margin: 0 10px;">سياسة الخصوصية لسيدا أوبتيما</a>
+    </p>
+  </footer>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // إضافة ظل عند التمرير
+    window.addEventListener("scroll", function() {
+      const header = document.getElementById("main-header");
+      if (window.scrollY > 50) {
+        header.classList.add("sticky-shadow");
+      } else {
+        header.classList.remove("sticky-shadow");
+      }
+    });
+    document.querySelectorAll('.offcanvas .nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const offcanvasElement = document.getElementById('offcanvasMenu');
+        const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasElement);
+  
+        if (bsOffcanvas) {
+          e.preventDefault();
+  
+          bsOffcanvas.hide();
+  
+          offcanvasElement.addEventListener('hidden.bs.offcanvas', () => {
+            window.location.href = link.href;
+          }, { once: true });
+        }
+      });
+    });
+
+
+  </script>
+  
+</body>
+</html>

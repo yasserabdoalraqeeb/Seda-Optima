@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تواصل معنا | Seda Optima</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+  <style>
+        :root {
+      --main-color: #a00000;
+      --light-color: #f8f9fa;
+      --dark-color: #3a3a3a;
+      --shadow-color: rgba(160, 0, 0, 0.25);
+    }
+    body {
+      background-color: #f8f9fa;
+      font-family: 'AlHurrTxt-Light', sans-serif;
+      padding-top: 62px;
+    }
+    .bg-main {
+      background-color: #a00000 !important;
+    }
+
+
+  /* تأثير ظل عند التمرير */
+  #main-header {
+    transition: box-shadow 0.3s ease-in-out;
+    z-index: 9999;
+  }
+
+  .sticky-shadow {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  }
+    header nav a {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #fff !important;
+      margin-left: auto; /* لجعل الشعار على اليمين في RTL */
+    }
+    header nav a:hover,
+    header nav a.active {
+      color: #ffd700 !important;
+    }
+    .offcanvas-header.bg-main {
+      background-color: #a00000 !important;
+    }
+    /* صندوق الاتصال */
+    .contact-info {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(160, 0, 0, 0.15);
+      transition: box-shadow 0.3s ease;
+    }
+    .contact-info:hover {
+      box-shadow: 0 12px 30px rgba(160, 0, 0, 0.3);
+    }
+    .contact-info h5 {
+      color: #a00000;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      font-size: 1.5rem;
+      border-bottom: 3px solid #a00000;
+      padding-bottom: 0.5rem;
+      display: inline-block;
+    }
+    .contact-info p {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: #444;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-info a.btn-whatsapp {
+      background-color: #25d366;
+      border: none;
+      font-weight: 700;
+      transition: background-color 0.3s ease;
+    }
+    .contact-info a.btn-whatsapp:hover {
+      background-color: #1ebe57;
+    }
+
+    /* أيقونات التواصل الاجتماعي */
+    .social-icons {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    .social-icons a {
+      font-size: 2.5rem;
+      color: #a00000;
+      transition: color 0.3s ease;
+    }
+    .social-icons a:hover {
+      color: #ffd700;
+    }
+
+    /* خريطة جوجل */
+    .map-container {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      margin-top: 2rem;
+    }
+    footer {
+      background-color: var(--main-color);
+      color: white;
+      font-family:   sans-serif;
+      text-align: center;
+      padding: 15px 20px;
+      font-size: 1rem;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 576px) {
+      .contact-info p {
+        font-size: 1rem;
+      }
+      .social-icons a {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- الهيدر مع قائمة قابلة للانهيار -->
+<header id="main-header" class="bg-main fixed-top">
+    <nav class="container navbar navbar-expand-lg navbar-dark">
+      <a class="navbar-brand" href="index.html">Seda Optima</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasMenu"
+        aria-controls="offcanvasMenu"
+        aria-label="قائمة التنقل"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <div class="collapse navbar-collapse justify-content-center">
+        <ul class="navbar-nav gap-3">
+          <li class="nav-item"><a class="nav-link " href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">من نحن</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">المنتجات</a></li>
+          <li class="nav-item"><a class="nav-link" href="distributor.html">الموزعون</a></li>
+          <li class="nav-item"><a class="nav-link" href="certificates.html">الشهادات</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </nav>
+  
+    <div
+      class="offcanvas offcanvas-start"
+      tabindex="-1"
+      id="offcanvasMenu"
+      aria-labelledby="offcanvasMenuLabel"
+    >
+      <div class="offcanvas-header bg-main text-white">
+        <h5 class="offcanvas-title" id="offcanvasMenuLabel">القائمة</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="إغلاق"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link " href="index.html" data-bs-dismiss="offcanvas">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html" data-bs-dismiss="offcanvas">من نحن</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html" data-bs-dismiss="offcanvas">المنتجات</a></li>
+          <li class="nav-item"><a class="nav-link" href="distributor.html" data-bs-dismiss="offcanvas">الموزعون</a></li>
+          <li class="nav-item"><a class="nav-link" href="certificates.html" data-bs-dismiss="offcanvas">الشهادات</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html" data-bs-dismiss="offcanvas">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+<!-- المحتوى -->
+<section class="container py-5">
+  <h2 class="mb-4 text-center">تواصل معنا</h2>
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="contact-info">
+        <h5>معلومات الاتصال المباشر</h5>
+        <p><i class="bi bi-telephone"></i> 1010664333</p>
+        <p><i class="bi bi-phone"></i> +967 771877333</p>
+        <p><i class="bi bi-envelope"></i> sedaoptima@gmail.com</p>
+        <p><i class="bi bi-geo-alt"></i> اليمن – صنعاء – شارع الخمسين</p>
+
+        <div class="social-icons mt-4" aria-label="روابط التواصل الاجتماعي">
+          <a href="https://www.facebook.com/YourPage" target="_blank" title="فيسبوك" aria-label="فيسبوك">
+            <i class="bi bi-facebook"></i>
+          </a>
+          <a href="https://twitter.com/YourProfile" target="_blank" title="تويتر" aria-label="تويتر">
+            <i class="bi bi-twitter"></i>
+          </a>
+          <a href="https://instagram.com/YourProfile" target="_blank" title="إنستغرام" aria-label="إنستغرام">
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a href="https://linkedin.com/in/YourProfile" target="_blank" title="لينكدإن" aria-label="لينكدإن">
+            <i class="bi bi-linkedin"></i>
+          </a>
+          <a href="https://wa.me/96771XXXXXXX" target="_blank" title="واتساب" aria-label="واتساب">
+            <i class="bi bi-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+      <div class="map-container ratio ratio-4x3 mt-4">
+        <iframe
+          src="https://maps.google.com/maps?q=15.3694,44.1910&z=15&output=embed"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <p style="font-size: 0.9rem; margin-bottom: 5px;">
+    جميع الحقوق محفوظة  سيدا أوبتيما للصناعات البيوكيميائية© 2025 
+  </p>
+  <p>
+    <a href="#" style="color: #ffd700; text-decoration: none; margin: 0 10px;">شروط الاستخدام</a> |
+    <a href="#" style="color: #ffd700; text-decoration: none; margin: 0 10px;">سياسة الخصوصية لسيدا أوبتيما</a>
+  </p>
+</footer>
+<script>
+    // إضافة ظل عند التمرير
+    window.addEventListener("scroll", function() {
+      const header = document.getElementById("main-header");
+      if (window.scrollY > 50) {
+        header.classList.add("sticky-shadow");
+      } else {
+        header.classList.remove("sticky-shadow");
+      }
+    });
+    document.querySelectorAll('.offcanvas .nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const offcanvasElement = document.getElementById('offcanvasMenu');
+        const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasElement);
+  
+        if (bsOffcanvas) {
+          e.preventDefault();
+  
+          bsOffcanvas.hide();
+  
+          offcanvasElement.addEventListener('hidden.bs.offcanvas', () => {
+            window.location.href = link.href;
+          }, { once: true });
+        }
+      });
+    });
+
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>الرئيسية | Seda Optima</title>
+
+  <!-- استيراد الخطوط -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Al+Hurra&display=swap" rel="stylesheet" />
+  
+  <!-- Bootstrap RTL -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+  <style>
+    @font-face {
+      font-family: 'AlHurrTxt-Light';
+      src: url('assets/font/Al-Hurra-Txtreg-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'AlHurrTxt-Light';
+      src: url('assets/font/Al-Hurra-Txtreg-Light.ttf') format('truetype');
+      font-weight: 300;
+      font-style: normal;
+    }
+
+    :root {
+      --main-color: #a00000;
+      --main-color-light: #ffd700;
+      --shadow-color: rgba(160, 0, 0, 0.25);
+    }
+
+    body {
+      font-family: 'AlHurrTxt-Light', sans-serif;
+      font-weight: 300;
+      background: #fff;
+      color: #333;
+      line-height: 1.8;
+      margin: 0;
+      direction: rtl;
+      padding-top: 62px;
+    }
+
+    /* الألوان الرئيسية */
+    .bg-main {
+      background-color: var(--main-color) !important;
+    }
+    .text-main {
+      color: var(--main-color) !important;
+    }
+    .border-main {
+      border-color: var(--main-color) !important;
+    }
+
+    /* روابط التنقل */
+    header nav a {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #fff !important;
+      margin-left: auto;
+      transition: color 0.3s ease;
+    }
+    header nav a:hover,
+    header nav a.active {
+      color: var(--main-color-light) !important;
+    }
+
+    /* تأثير ظل عند التمرير */
+    #main-header {
+      transition: box-shadow 0.3s ease-in-out;
+      z-index: 9999;
+    }
+    .sticky-shadow {
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    /* قسم البطل */
+    .hero-image-full {
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      overflow: hidden;
+    }
+    .hero-image-full img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      border-radius: 0;
+      box-shadow: none;
+      transition: transform 0.4s ease;
+    }
+    .hero-image-full img:hover {
+      transform: scale(1.05);
+    }
+    .hero-text {
+      max-width: 900px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      color: var(--main-color);
+      font-weight: 600;
+      text-align: center;
+      font-family: 'AlHurrTxt-Light', sans-serif;
+      font-weight: 300;
+      margin-top: 100px;
+      margin-bottom: 100px;
+    }
+    .hero-text h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero-text p {
+      font-size: clamp(1rem, 4vw, 1.5rem);
+      line-height: 1.5;
+      max-width: 100%;
+      font-weight: 300;
+      color: black;
+    }
+
+    /* المميزات */
+    .features {
+      max-width: 900px;
+      margin: 3rem auto 5rem;
+      padding: 0 1rem;
+      margin-top: 100px;
+      margin-bottom: 100px;
+    }
+    .features h2 {
+      color: var(--main-color);
+      text-align: center;
+      margin-bottom: 2.5rem;
+      font-weight: 700;
+      font-family: 'AlHurrTxt-Light', sans-serif;
+    }
+    .features ul {
+      list-style: none;
+      padding: 0;
+      font-size: 1.1rem;
+      color: #444;
+    }
+    .features ul li {
+      margin-bottom: 1rem;
+      padding-right: 25px;
+      position: relative;
+      font-weight: 600;
+    }
+    .features ul li::before {
+      content: "✔";
+      position: absolute;
+      right: 0;
+      color: var(--main-color);
+      font-weight: bold;
+    }
+
+    /* كاروسيل Swiper 3D */
+    .swiper {
+      width: 90%;
+      max-width: 900px;
+      height: 450px;
+      margin: 3rem auto;
+      background: #fff;
+      border-radius: 25px;
+      box-shadow: 0 20px 50px rgba(243, 112, 33, 0.3);
+      padding: 20px 0;
+      direction: rtl;
+    }
+    .swiper-slide {
+      background-position: center;
+      background-size: cover;
+      width: 320px;
+      height: 420px;
+      border-radius: 20px;
+      box-shadow:
+        0 10px 25px rgba(0,0,0,0.15),
+        inset 0 0 20px rgba(255,255,255,0.3);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    .swiper-slide:hover,
+    .swiper-slide-active {
+      transform: scale(1.07);
+      box-shadow:
+        0 25px 45px rgba(243, 112, 33, 0.5),
+        inset 0 0 25px rgba(255,255,255,0.5);
+      z-index: 10;
+    }
+    /* أزرار التنقل */
+    .swiper-button-next,
+    .swiper-button-prev {
+      color: #f37021;
+      top: 50%;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    .swiper-button-next:hover,
+    .swiper-button-prev:hover {
+      background: #f37021;
+      color: white;
+      box-shadow: 0 6px 20px rgba(243, 112, 33, 0.8);
+    }
+    /* نقاط الترقيم */
+    .swiper-pagination {
+      bottom: 10px !important;
+    }
+    .swiper-pagination-bullet {
+      background: #ccc;
+      opacity: 1;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin: 0 6px !important;
+      transition: all 0.3s ease;
+    }
+    .swiper-pagination-bullet-active {
+      background: #f37021;
+      width: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 10px rgba(243, 112, 33, 0.7);
+    }
+    /* ظل ناعم للصور */
+    .swiper-slide::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      border-radius: 20px;
+      box-shadow: inset 0 0 60px rgba(0,0,0,0.12);
+      pointer-events: none;
+    }
+
+    /* الفوتر */
+    footer {
+      background-color: var(--main-color);
+      color: white;
+      font-family:   sans-serif;
+      text-align: center;
+      padding: 15px 20px;
+      font-size: 1rem;
+      margin-top: 60px;
+    }
+
+    /* بطاقة التواصل */
+    .connect .card {
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      background: #fff;
+      color: #333;
+      transition: box-shadow 0.3s ease;
+    }
+    .connect .card:hover {
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+    .connect h3 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      color: var(--main-color);
+    }
+    .call-now p {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      justify-content: flex-start;
+    }
+    .call-now i {
+      color: var(--main-color);
+      font-size: 1.5rem;
+      min-width: 30px;
+    }
+    .social-icons {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 2rem;
+    }
+    .social-icons a {
+      color: var(--main-color);
+      transition: color 0.3s ease;
+    }
+    .social-icons a:hover {
+      color: var(--main-color-light);
+    }
+
+    /* استجابة أفضل للكاروسيل على الشاشات الصغيرة */
+    @media (max-width: 576px) {
+      .swiper {
+        height: 300px;
+      }
+      .swiper-slide {
+        width: 250px;
+        height: 320px;
+      }
+      .hero-text h1 {
+        font-size: 6vw;
+      }
+      .hero-text p {
+        font-size: 4vw;
+      }
+      .call-now p {
+        font-size: 1rem;
+      }
+      .social-icons {
+        font-size: 1.8rem;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="main-header" class="bg-main fixed-top">
+    <nav class="container navbar navbar-expand-lg navbar-dark">
+      <a class="navbar-brand" href="index.html">Seda Optima</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasMenu"
+        aria-controls="offcanvasMenu"
+        aria-label="قائمة التنقل"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-center">
+        <ul class="navbar-nav gap-3">
+          <li class="nav-item"><a class="nav-link active" href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">من نحن</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">المنتجات</a></li>
+          <li class="nav-item"><a class="nav-link" href="distributor.html">الموزعون</a></li>
+          <li class="nav-item"><a class="nav-link" href="certificates.html">الشهادات</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div
+      class="offcanvas offcanvas-start"
+      tabindex="-1"
+      id="offcanvasMenu"
+      aria-labelledby="offcanvasMenuLabel"
+    >
+      <div class="offcanvas-header bg-main text-white">
+        <h5 class="offcanvas-title" id="offcanvasMenuLabel">القائمة</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="إغلاق"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="index.html" data-bs-dismiss="offcanvas">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html" data-bs-dismiss="offcanvas">من نحن</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html" data-bs-dismiss="offcanvas">المنتجات</a></li>
+          <li class="nav-item"><a class="nav-link" href="distributor.html" data-bs-dismiss="offcanvas">الموزعون</a></li>
+          <li class="nav-item"><a class="nav-link" href="certificates.html" data-bs-dismiss="offcanvas">الشهادات</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html" data-bs-dismiss="offcanvas">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+    <section class="hero-split">
+      <!-- الصورة تمتد بعرض كامل الشاشة -->
+      <div class="hero-image-full">
+        <img src="assets/images/1.1.png" alt="صورة معمل Seda Optima" />
+      </div>
+    </section>
+    <!-- النص في وسط الصفحة بعرض محدود -->
+    <div class="hero-text">
+      <h1>سيدا أوبتيما للصناعات البيوكيميائية</h1>
+      <p>
+        تأسس <span>سيدا أوبتيما للصناعات البيوكيميائية</span> في عام 2008،<br /> 
+        كأحد أوائل المشاريع الوطنية الرائدة في صناعة وتوريد <br />
+        الكواشف الكيميائية للمختبرات الطبية والصناعية. <br />
+        ومنذ انطلاقته، سعينا إلى تقديم حلول مخبرية <br />
+        فعالة تخدم احتياجات السوق المحلي <br /> بجودة موثوقة.
+      </p>
+    </div>
+
+    <!-- كاروسيل الصور -->
+    <div class="swiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide" style="background-image:url('assets/images/1.2.png')"></div>
+        <div class="swiper-slide" style="background-image:url('assets/images/1.3.png')"></div>
+        <div class="swiper-slide" style="background-image:url('assets/images/1.4.png')"></div>
+        <div class="swiper-slide" style="background-image:url('assets/images/1.5.png')"></div>
+        <div class="swiper-slide" style="background-image:url('assets/images/1.6.png')"></div>
+      </div>
+
+      <!-- أزرار التنقل -->
+      <div class="swiper-button-next" aria-label="التالي"></div>
+      <div class="swiper-button-prev" aria-label="السابق"></div>
+
+      <!-- نقاط الترقيم -->
+      <div class="swiper-pagination" aria-label="نقاط الترقيم"></div>
+    </div>
+
+    <section class="features">
+      <h2>⭐ لماذا تختار سيدا أوبتيما؟</h2>
+      <ul>
+        <li>أول معمل مرخّص لإنتاج الكواشف الطبية في اليمن مع التزام صارم بالمعايير والجودة.</li>
+        <li>خبرة تمتد منذ عام 2008 – أكثر من 15 عامًا من الابتكار والتطوير.</li>
+        <li>علامة تجارية متطورة – Bio Red بمعايير جودة محسّنة منذ 2018.</li>
+        <li>تنوع في المنتجات: الصبغات المخبرية، الكواشف الكيميائية، المحاليل العيارية، والمواد الكيميائية التخصصية.</li>
+        <li>تصنيع محلي سريع وموثوق يلبي احتياجات السوق المحلي.</li>
+        <li>دعم فني وتوريد مباشر مع منظومة مرنة في كافة المحافظات.</li>
+      </ul>
+    </section>
+
+    <div class="connect section" style="padding: 50px 0; font-family: Arial, Helvetica, sans-serif;">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-4">
+            <div class="card">
+              <h3>للتواصل معنا</h3>
+
+              <div class="call-now">
+                <p><i class="bi bi-telephone"></i> 967-1010664333+</p>
+                <p><i class="bi bi-phone"></i> 967-771877333+</p>
+                <p><i class="bi bi-envelope"></i> sedaoptima@gmail.com</p>
+                <p><i class="bi bi-geo-alt"></i> اليمن – صنعاء – شارع الخمسين</p>
+              </div>
+
+              <div class="social-icons" aria-label="روابط التواصل الاجتماعي">
+                <a href="https://www.facebook.com/YourPage" target="_blank" title="فيسبوك" aria-label="فيسبوك">
+                  <i class="bi bi-facebook"></i>
+                </a>
+                <a href="https://twitter.com/YourProfile" target="_blank" title="تويتر" aria-label="تويتر">
+                  <i class="bi bi-twitter"></i>
+                </a>
+                <a href="https://instagram.com/YourProfile" target="_blank" title="إنستغرام" aria-label="إنستغرام">
+                  <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://facebook.com/in/YourProfile" target="_blank" title="لينكدإن" aria-label="لينكدإن">
+                  <i class="bi bi-linkedin"></i>
+                </a>
+                <a href="https://wa.me/96771XXXXXXX" target="_blank" title="واتساب" aria-label="واتساب">
+                  <i class="bi bi-whatsapp"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+  <footer>
+    <p style="font-size: 0.9rem; margin-bottom: 5px;">
+      جميع الحقوق محفوظة  سيدا أوبتيما للصناعات البيوكيميائية© 2025 
+    </p>
+    <p>
+      <a href="#" style="color: #ffd700; text-decoration: none; margin: 0 10px;">شروط الاستخدام</a> |
+      <a href="#" style="color: #ffd700; text-decoration: none; margin: 0 10px;">سياسة الخصوصية لسيدا أوبتيما</a>
+    </p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+
+  <script>
+    // تهيئة السويبر (كما في كودك السابق)
+    const swiper = new Swiper('.swiper', {
+      effect: 'coverflow',
+      grabCursor: true,
+      centeredSlides: true,
+      slidesPerView: 'auto',
+      loop: true,
+      coverflowEffect: {
+        rotate: 30,
+        stretch: 0,
+        depth: 180,
+        modifier: 1.2,
+        slideShadows: true,
+      },
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+      autoplay: {
+        delay: 3500,
+        disableOnInteraction: false,
+      },
+      keyboard: {
+        enabled: true,
+        onlyInViewport: true,
+      }
+    });
+
+    // إغلاق قائمة الأوفكانفاس عند اختيار رابط + تأخير التنقل
+    document.querySelectorAll('.offcanvas .nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const offcanvasElement = document.getElementById('offcanvasMenu');
+        const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasElement);
+
+        if (bsOffcanvas) {
+          e.preventDefault();
+
+          bsOffcanvas.hide();
+
+          offcanvasElement.addEventListener('hidden.bs.offcanvas', () => {
+            window.location.href = link.href;
+          }, { once: true });
+        }
+      });
+    });
+
+    // إضافة ظل عند التمرير
+    window.addEventListener("scroll", function() {
+      const header = document.getElementById("main-header");
+      if (window.scrollY > 50) {
+        header.classList.add("sticky-shadow");
+      } else {
+        header.classList.remove("sticky-shadow");
+      }
+    });
+  </script>
+</body>
+</html>

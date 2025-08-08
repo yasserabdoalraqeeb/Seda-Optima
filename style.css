@@ -1,0 +1,86 @@
+body {
+    font-family: 'Cairo', Tahoma, Arial, sans-serif;
+    background: #fff;
+    color: #a00000;
+}
+
+.bg-main {
+    background-color: #a00000 !important;
+}
+
+.text-main {
+    color: #a00000 !important;
+}
+
+.border-main {
+    border-color: #a00000 !important;
+}
+
+.btn-main {
+    background: #a00000 !important;
+    color: #fff !important;
+    border: 0;
+}
+
+.btn-main:hover, .btn-main:focus {
+    background: #8B0000 !important;
+    color: #fff !important;
+}
+
+.btn-outline-main {
+    color: #a00000 !important;
+    border: 2px solid #a00000 !important;
+    background: #fff !important;
+}
+
+.btn-outline-main:hover, .btn-outline-main:focus {
+    color: #fff !important;
+    background: #a00000 !important;
+}
+
+.navbar, .footer {
+    background: #a00000 !important;
+    color: #fff !important;
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+    color: #fff !important;
+}
+
+.hero-section {
+    background: #fff;
+    color: #a00000;
+    border-bottom: 3px solid #a00000;
+}
+
+.card,
+.bg-white {
+    background: #fff !important;
+    color: #a00000 !important;
+}
+
+input, textarea, select, .form-control, .form-select {
+    border: 1px solid #a00000 !important;
+    background: #fff !important;
+    color: #a00000 !important;
+}
+
+input:focus, textarea:focus, select:focus,
+.form-control:focus, .form-select:focus {
+    border-color: #8B0000 !important;
+    box-shadow: 0 0 0 2px #a0000030;
+}
+
+::-webkit-input-placeholder { color: #a00000; opacity: 0.7; }
+::-moz-placeholder { color: #a00000; opacity: 0.7; }
+:-ms-input-placeholder { color: #a00000; opacity: 0.7; }
+::placeholder { color: #a00000; opacity: 0.7; }
+
+.list-unstyled li i {
+    color: #fff;
+    background: #a00000;
+    border-radius: 50%;
+    padding: 2px 4px;
+    margin-left: 3px;
+}

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>الشهادات | Seda Optima</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --main-color: #a00000;
+      --light-color: #f8f9fa;
+      --dark-color: #3a3a3a;
+      --shadow-color: rgba(160, 0, 0, 0.25);
+    }
+    body {
+      font-family: 'AlHurrTxt-Light', sans-serif;
+      background-color: var(--light-color);
+      color: var(--dark-color);
+      line-height: 1.8;
+      margin: 0;
+      padding-top: 62px;
+    }
+    .bg-main { background-color: var(--main-color) !important; }
+    .text-main { color: var(--main-color) !important; }
+    .border-main { border-color: var(--main-color) !important; }
+ /* مسافة تحت الهيدر حتى لا يختفي المحتوى */
+
+
+  /* تأثير ظل عند التمرير */
+  #main-header {
+    transition: box-shadow 0.3s ease-in-out;
+    z-index: 9999;
+  }
+
+  .sticky-shadow {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  }
+    header nav a {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #fff !important;
+      margin-left: auto;
+      transition: color 0.3s ease;
+    }
+    header nav a:hover,
+    header nav a.active {
+      color: #ffd700 !important;
+    }
+    .offcanvas-header.bg-main {
+      background-color: var(--main-color) !important;
+    }
+
+    /* قسم الشهادات */
+    section.container {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+      max-width: 1100px;
+    }
+    h2.text-main {
+      font-weight: 700;
+      font-size: 2.6rem;
+      margin-bottom: 2.5rem;
+      text-shadow: 1px 1px 4px rgba(160, 0, 0, 0.3);
+    }
+
+    /* بطاقات الشهادات */
+    .certificate-card {
+      border-radius: 15px;
+      overflow: hidden;
+      background-color: #fff;
+      box-shadow: 0 8px 24px rgba(160, 0, 0, 0.15);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      height: 100%;
+    }
+    .certificate-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 16px 40px rgba(160, 0, 0, 0.3);
+    }
+    .certificate-thumb {
+      height: 230px;
+      width: 100%;
+      object-fit: cover;
+      border-bottom: 4px solid var(--main-color);
+      transition: transform 0.5s ease;
+      border-radius: 15px 15px 0 0;
+    }
+    .certificate-card:hover .certificate-thumb {
+      transform: scale(1.07);
+    }
+    .card-body {
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem 1rem;
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--main-color);
+      text-align: center;
+      margin: 0;
+    }
+
+    /* نص أسفل البطاقات */
+    .section-note {
+      margin-top: 3rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--dark-color);
+      text-align: center;
+      letter-spacing: 0.04em;
+      user-select: none;
+    }
+
+    footer {
+      background-color: var(--main-color);
+      color: white;
+      font-family:   sans-serif;
+      text-align: center;
+      padding: 15px 20px;
+      font-size: 1rem;
+      margin-top: 60px;
+    }
+
+    /* استجابة الأجهزة الصغيرة */
+    @media (max-width: 576px) {
+      .certificate-thumb {
+        height: 180px;
+      }
+      h2.text-main {
+        font-size: 2rem;
+      }
+      footer {
+        font-size: 0.9rem;
+        padding: 1rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- رأس الصفحة -->
+  <header id="main-header" class="bg-main fixed-top">
+    <nav class="container navbar navbar-expand-lg navbar-dark">
+      <a class="navbar-brand" href="index.html">Seda Optima</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasMenu"
+        aria-controls="offcanvasMenu"
+        aria-label="قائمة التنقل"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <div class="collapse navbar-collapse justify-content-center">
+        <ul class="navbar-nav gap-3">
+          <li class="nav-item"><a class="nav-link " href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">من نحن</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">المنتجات</a></li>
+          <li class="nav-item"><a class="nav-link" href="distributor.html">الموزعون</a></li>
+          <li class="nav-item"><a class="nav-link active" href="certificates.html">الشهادات</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </nav>
+  
+    <div
+      class="offcanvas offcanvas-start"
+      tabindex="-1"
+      id="offcanvasMenu"
+      aria-labelledby="offcanvasMenuLabel"
+    >
+      <div class="offcanvas-header bg-main text-white">
+        <h5 class="offcanvas-title" id="offcanvasMenuLabel">القائمة</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="إغلاق"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link " href="index.html" data-bs-dismiss="offcanvas">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html" data-bs-dismiss="offcanvas">من نحن</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html" data-bs-dismiss="offcanvas">المنتجات</a></li>
+          <li class="nav-item"><a class="nav-link" href="distributor.html" data-bs-dismiss="offcanvas">الموزعون</a></li>
+          <li class="nav-item"><a class="nav-link active" href="certificates.html" data-bs-dismiss="offcanvas">الشهادات</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html" data-bs-dismiss="offcanvas">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- قسم الشهادات -->
+  <section class="container">
+    <h2 class="text-main text-center">🏅 شهاداتنا واعتماداتنا</h2>
+    <div class="container">
+      <!-- الصف الأول: 2 شهادات -->
+      <div class="row justify-content-center mb-4 g-4">
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="card certificate-card shadow-sm">
+            <img src="assets/images/cert-iso.jpg" alt="شهادة ISO" class="certificate-thumb" />
+            <div class="card-body text-center">
+              <h6 class="card-title">اعتماد ISO 9001</h6>
+            </div>
+          </div>
+        </div>
+    
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="card certificate-card shadow-sm">
+            <img src="assets/images/cert-quality.jpg" alt="شهادة الجودة" class="certificate-thumb" />
+            <div class="card-body text-center">
+              <h6 class="card-title">شهادة الجودة في التصنيع الكيميائي</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+
+    
+      <!-- الصف الثالث: 2 شهادات -->
+      <div class="row justify-content-center g-4">
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="card certificate-card shadow-sm">
+            <img src="assets/images/cert5.jpg" alt="شهادة 5" class="certificate-thumb" />
+            <div class="card-body text-center">
+              <h6 class="card-title">شهادة 5</h6>
+            </div>
+          </div>
+        </div>
+    
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="card certificate-card shadow-sm">
+            <img src="assets/images/cert6.jpg" alt="شهادة 6" class="certificate-thumb" />
+            <div class="card-body text-center">
+              <h6 class="card-title">شهادة 6</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="section-note mt-4">
+      كل شهادة نحملها هي وعد بالثقة والجودة لعملائنا وشركائنا.
+    </p>
+  </section>
+
+  <!-- تذييل الصفحة -->
+  <footer>
+    <p style="font-size: 0.9rem; margin-bottom: 5px;">
+      جميع الحقوق محفوظة  سيدا أوبتيما للصناعات البيوكيميائية© 2025 
+    </p>
+    <p>
+      <a href="#" style="color: #ffd700; text-decoration: none; margin: 0 10px;">شروط الاستخدام</a> |
+      <a href="#" style="color: #ffd700; text-decoration: none; margin: 0 10px;">سياسة الخصوصية لسيدا أوبتيما</a>
+    </p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // إضافة ظل عند التمرير
+    window.addEventListener("scroll", function() {
+      const header = document.getElementById("main-header");
+      if (window.scrollY > 50) {
+        header.classList.add("sticky-shadow");
+      } else {
+        header.classList.remove("sticky-shadow");
+      }
+    });
+    document.querySelectorAll('.offcanvas .nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const offcanvasElement = document.getElementById('offcanvasMenu');
+        const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasElement);
+  
+        if (bsOffcanvas) {
+          e.preventDefault();
+  
+          bsOffcanvas.hide();
+  
+          offcanvasElement.addEventListener('hidden.bs.offcanvas', () => {
+            window.location.href = link.href;
+          }, { once: true });
+        }
+      });
+    });
+
+  </script>
+</body>
+</html>

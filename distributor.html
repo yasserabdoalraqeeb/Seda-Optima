@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>الموزعون | Seda Optima</title>
+  
+  <!-- خط Cairo -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet" />
+  
+  <!-- Bootstrap RTL -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome للأيقونات -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    :root {
+      --main-color: #a00000;
+      --light-color: #f8f9fa;
+      --dark-color: #3a3a3a;
+      --shadow-color: rgba(160, 0, 0, 0.25);
+    }
+    body {
+      font-family: 'Cairo', sans-serif; /* استخدمت Cairo لأنه مستورد */
+      background-color: #f8f9fa;
+      color: #333;
+      padding-top: 62px;
+    }
+
+    /* تأثير ظل عند التمرير */
+    #main-header {
+      transition: box-shadow 0.3s ease-in-out;
+      z-index: 9999;
+    }
+
+    .sticky-shadow {
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .bg-main {
+      background-color: var(--main-color) !important;
+    }
+
+    header nav a {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #fff !important;
+      margin-left: auto; /* لجعل الشعار على اليمين في RTL */
+    }
+
+    header nav a:hover,
+    header nav a.active {
+      color: #ffd700 !important;
+    }
+
+    .offcanvas-header.bg-main {
+      background-color: var(--main-color) !important;
+    }   
+
+    h1 {
+      color: var(--main-color);
+      font-weight: 700;
+      margin-bottom: 50px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .city-section {
+      margin-bottom: 60px;
+    }
+
+    .city-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--main-color);
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .distributor-card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px var(--shadow-color);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      padding: 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .distributor-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(160, 0, 0, 0.3);
+    }
+
+    .distributor-logo {
+      width: 100%;
+      max-height: 100px;
+      object-fit: contain;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    .distributor-info h5 {
+      color: var(--main-color);
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .distributor-info p {
+      margin: 0 0 6px 0;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .btn-contact {
+      align-self: flex-start;
+      background-color: var(--main-color);
+      color: #fff;
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+      font-size: 0.85rem;
+    }
+
+    .btn-contact:hover {
+      background-color: #7a0000;
+      color: #ffd700;
+      text-decoration: none;
+    }
+
+    footer {
+      background-color: var(--main-color);
+      color: white;
+      font-family: sans-serif;
+      text-align: center;
+      padding: 15px 20px;
+      font-size: 1rem;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+  <header id="main-header" class="bg-main fixed-top">
+    <nav class="container navbar navbar-expand-lg navbar-dark">
+      <a class="navbar-brand" href="index.html">Seda Optima</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasMenu"
+        aria-controls="offcanvasMenu"
+        aria-label="قائمة التنقل"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <div class="collapse navbar-collapse justify-content-center">
+        <ul class="navbar-nav gap-3">
+          <li class="nav-item"><a class="nav-link active" href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">من نحن</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">المنتجات</a></li>
+          <li class="nav-item"><a class="nav-link" href="distributor.html">الموزعون</a></li>
+          <li class="nav-item"><a class="nav-link" href="certificates.html">الشهادات</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </nav>
+  
+    <div
+      class="offcanvas offcanvas-start"
+      tabindex="-1"
+      id="offcanvasMenu"
+      aria-labelledby="offcanvasMenuLabel"
+    >
+      <div class="offcanvas-header bg-main text-white">
+        <h5 class="offcanvas-title" id="offcanvasMenuLabel">القائمة</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="إغلاق"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="index.html" data-bs-dismiss="offcanvas">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html" data-bs-dismiss="offcanvas">من نحن</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html" data-bs-dismiss="offcanvas">المنتجات</a></li>
+          <li class="nav-item"><a class="nav-link" href="distributor.html" data-bs-dismiss="offcanvas">الموزعون</a></li>
+          <li class="nav-item"><a class="nav-link" href="certificates.html" data-bs-dismiss="offcanvas">الشهادات</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html" data-bs-dismiss="offcanvas">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <h1>الموزعون المعتمدون</h1>
+
+  <div class="container">
+
+    <!-- صنعاء -->
+    <div class="city-section">
+      <div class="city-title"><i class="fa-solid fa-city"></i> صنعاء</div>
+      <div class="row g-4">
+
+        <!-- موزع -->
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="distributor-card">
+            <img src="assets/images/distributor1.png" alt="شعار موزع 1" class="distributor-logo" />
+            <div class="distributor-info">
+              <h5>شركة اليمن للمستلزمات الطبية</h5>
+              <p>العنوان: شارع الزبيري</p>
+              <p>الهاتف: 777123456</p>
+              <p>البريد الإلكتروني: info@ymdistrib.com</p>
+            </div>
+            <a href="mailto:info@ymdistrib.com" class="btn-contact">تواصل معنا</a>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="distributor-card">
+            <img src="assets/images/distributor2.png" alt="شعار موزع 2" class="distributor-logo" />
+            <div class="distributor-info">
+              <h5>شركة صنعاء للتوريدات الطبية</h5>
+              <p>العنوان: شارع التحرير</p>
+              <p>الهاتف: 771234567</p>
+              <p>البريد الإلكتروني: sales@sanaa-med.com</p>
+            </div>
+            <a href="mailto:sales@sanaa-med.com" class="btn-contact">تواصل معنا</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- عدن -->
+    <div class="city-section">
+      <div class="city-title"><i class="fa-solid fa-city"></i> عدن</div>
+      <div class="row g-4">
+
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="distributor-card">
+            <img src="assets/images/distributor3.png" alt="شعار موزع 3" class="distributor-logo" />
+            <div class="distributor-info">
+              <h5>المجموعة المتحدة للتوزيع</h5>
+              <p>العنوان: شارع الممدارة</p>
+              <p>الهاتف: 770987654</p>
+              <p>البريد الإلكتروني: contact@unitedgroup.com</p>
+            </div>
+            <a href="mailto:contact@unitedgroup.com" class="btn-contact">تواصل معنا</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- تعز -->
+    <div class="city-section">
+      <div class="city-title"><i class="fa-solid fa-city"></i> تعز</div>
+      <div class="row g-4">
+
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="distributor-card">
+            <img src="assets/images/distributor4.png" alt="شعار موزع 4" class="distributor-logo" />
+            <div class="distributor-info">
+              <h5>شركة البحر الأحمر للتوريدات</h5>
+              <p>العنوان: شارع جمال</p>
+              <p>الهاتف: 779876543</p>
+              <p>البريد الإلكتروني: redsea@distrib.com</p>
+            </div>
+            <a href="mailto:redsea@distrib.com" class="btn-contact">تواصل معنا</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p style="font-size: 0.9rem; margin-bottom: 5px;">
+      جميع الحقوق محفوظة  سيدا أوبتيما للصناعات البيوكيميائية© 2025 
+    </p>
+    <p>
+      <a href="#" style="color: #ffd700; text-decoration: none; margin: 0 10px;">شروط الاستخدام</a> |
+      <a href="#" style="color: #ffd700; text-decoration: none; margin: 0 10px;">سياسة الخصوصية لسيدا أوبتيما</a>
+    </p>
+  </footer>
+
+  <!-- Bootstrap JS Bundle (يتضمن Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // إضافة ظل للـ header عند التمرير
+    window.addEventListener("scroll", function() {
+      const header = document.getElementById("main-header");
+      if (window.scrollY > 50) {
+        header.classList.add("sticky-shadow");
+      } else {
+        header.classList.remove("sticky-shadow");
+      }
+    });
+
+    // إغلاق offcanvas عند اختيار رابط والانتقال للصفحة
+    document.querySelectorAll('.offcanvas .nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const offcanvasElement = document.getElementById('offcanvasMenu');
+        const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasElement);
+
+        if (bsOffcanvas) {
+          e.preventDefault();
+          bsOffcanvas.hide();
+
+          offcanvasElement.addEventListener('hidden.bs.offcanvas', () => {
+            window.location.href = link.href;
+          }, { once: true });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

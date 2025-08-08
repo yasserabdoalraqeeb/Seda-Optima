@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <style>
+          :root {
+      --main-color: #a00000;
+      --light-color: #f8f9fa;
+      --dark-color: #3a3a3a;
+      --shadow-color: rgba(160, 0, 0, 0.25);
+    }
+         /* مسافة تحت الهيدر حتى لا يختفي المحتوى */
+         body {
+          font-family: 'AlHurrTxt-Light', sans-serif;
+      background: #fff;
+      color: #333;
+      line-height: 1.8;
+      margin: 0;
+      direction: rtl;
+      padding-top: 62px;
+    }
+
+  /* تأثير ظل عند التمرير */
+  #main-header {
+    transition: box-shadow 0.3s ease-in-out;
+    z-index: 9999;
+  }
+
+  .sticky-shadow {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  }
+        .bg-main {
+            background-color: #a00000 !important;
+        }
+        .text-main {
+            color: #a00000 !important;
+        }
+        .border-main {
+            border-color: #a00000 !important;
+        }
+        header nav a {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #fff !important;
+            margin-left: auto; /* لجعل الشعار على اليمين في RTL */
+            transition: color 0.3s ease;
+        }
+        header nav a:hover,
+        header nav a.active {
+            color: #ffd700 !important;
+        }
+        .offcanvas-header.bg-main {
+            background-color: #a00000 !important;
+        }
+
+        /* تعديل عرض الصور في البطاقات */
+        .product-card img.card-img-top {
+            width: 80%;       /* تقليل عرض الصورة */
+            max-width: 300px; /* أقصى عرض */
+            height: 350px;    /* ارتفاع ثابت */
+            object-fit: cover;
+            margin: 0 auto;   /* توسيط الصورة داخل البطاقة */
+            border-radius: 0.25rem 0.25rem 0 0;
+            display: block;
+        }
+
+        .btn-main {
+            background-color: #a00000;
+            color: #fff;
+            font-weight: 700;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-main:hover, .btn-main:focus {
+            background-color: #7a0000;
+            color: #ffd700;
+            text-decoration: none;
+        }
+        footer {
+      background-color: var(--main-color);
+      color: white;
+      font-family:   sans-serif;
+      text-align: center;
+      padding: 15px 20px;
+      font-size: 1rem;
+      margin-top: 60px;
+    }
+    </style>
+    <meta charset="UTF-8">
+    <title>المنتجات | Seda Optima</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+</head>
+<body>
+
+<!-- رأس الصفحة -->
+<header id="main-header" class="bg-main fixed-top">
+    <nav class="container navbar navbar-expand-lg navbar-dark">
+      <a class="navbar-brand" href="index.html">Seda Optima</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasMenu"
+        aria-controls="offcanvasMenu"
+        aria-label="قائمة التنقل"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <div class="collapse navbar-collapse justify-content-center">
+        <ul class="navbar-nav gap-3">
+          <li class="nav-item"><a class="nav-link " href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">من نحن</a></li>
+          <li class="nav-item"><a class="nav-link active" href="products.html">المنتجات</a></li>
+          <li class="nav-item"><a class="nav-link" href="distributor.html">الموزعون</a></li>
+          <li class="nav-item"><a class="nav-link" href="certificates.html">الشهادات</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </nav>
+  
+    <div
+      class="offcanvas offcanvas-start"
+      tabindex="-1"
+      id="offcanvasMenu"
+      aria-labelledby="offcanvasMenuLabel"
+    >
+      <div class="offcanvas-header bg-main text-white">
+        <h5 class="offcanvas-title" id="offcanvasMenuLabel">القائمة</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="إغلاق"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link " href="index.html" data-bs-dismiss="offcanvas">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html" data-bs-dismiss="offcanvas">من نحن</a></li>
+          <li class="nav-item"><a class="nav-link active" href="products.html" data-bs-dismiss="offcanvas">المنتجات</a></li>
+          <li class="nav-item"><a class="nav-link" href="distributor.html" data-bs-dismiss="offcanvas">الموزعون</a></li>
+          <li class="nav-item"><a class="nav-link" href="certificates.html" data-bs-dismiss="offcanvas">الشهادات</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html" data-bs-dismiss="offcanvas">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+<!-- قسم المنتجات -->
+<section class="container py-5 products-section">
+    <h2 class="mb-4 text-center fw-bold text-main">منتجات <span class="text-dark">Bio Red</span></h2>
+    <div class="row g-4">
+
+        <!-- منتج 1 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card product-card h-100 shadow-sm border-0">
+                <img src="assets/images/drabkin-solution.jpg" class="card-img-top" alt="محلول درابكن">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title text-main">محلول درابكن</h5>
+                    <p class="card-text flex-grow-1">
+                        محلول كيميائي يُستخدم لقياس تركيز الهيموجلوبين في الدم بدقة عالية.<br>
+                        <b>الاستخدامات:</b> اختبارات CBC، تقدير نسبة الهيموجلوبين.<br>
+                        <b>الأحجام:</b> 100ml - 1000ml
+                    </p>
+                    <a href="catalogs/drabkin.pdf" class="btn btn-main mt-auto" target="_blank">📄 الاطلاع على الكاتالوج</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- منتج 2 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card product-card h-100 shadow-sm border-0">
+                <img src="assets/images/1.5.png" class="card-img-top" alt="صبغة جيمسا">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title text-main">صبغة جيمسا</h5>
+                    <p class="card-text flex-grow-1">
+                        صبغة مخبرية تستخدم في تشخيص الملاريا والأمراض الطفيلية.<br>
+                        <b>الاستخدامات:</b> تلوين عينات الدم ومسحات نخاع العظم.<br>
+                        <b>الأحجام:</b> 100ml - 500ml
+                    </p>
+                    <a href="catalogs/giemsa.pdf" class="btn btn-main mt-auto" target="_blank">📄 الاطلاع على الكاتالوج</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- منتج 3 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card product-card h-100 shadow-sm border-0">
+                <img src="assets/images/methanol.jpg" class="card-img-top" alt="ميثانول نقي">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title text-main">ميثانول نقي</h5>
+                    <p class="card-text flex-grow-1">
+                        كحول يستخدم كمذيب في الصبغات والتطبيقات المخبرية المختلفة.<br>
+                        <b>الاستخدامات:</b> تحضير المحاليل المخبرية، تلوين العينات.<br>
+                        <b>الأحجام:</b> 250ml - 1000ml
+                    </p>
+                    <a href="hh.pdf" class="btn btn-main mt-auto" target="_blank">📄 الاطلاع على الكاتالوج</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- تذييل الصفحة -->
+<footer>
+  <p style="font-size: 0.9rem; margin-bottom: 5px;">
+    جميع الحقوق محفوظة  سيدا أوبتيما للصناعات البيوكيميائية© 2025 
+  </p>
+  <p>
+    <a href="#" style="color: #ffd700; text-decoration: none; margin: 0 10px;">شروط الاستخدام</a> |
+    <a href="#" style="color: #ffd700; text-decoration: none; margin: 0 10px;">سياسة الخصوصية لسيدا أوبتيما</a>
+  </p>
+</footer>
+<script>
+    // إضافة ظل عند التمرير
+    window.addEventListener("scroll", function() {
+      const header = document.getElementById("main-header");
+      if (window.scrollY > 50) {
+        header.classList.add("sticky-shadow");
+      } else {
+        header.classList.remove("sticky-shadow");
+      }
+    });
+    document.querySelectorAll('.offcanvas .nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const offcanvasElement = document.getElementById('offcanvasMenu');
+        const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasElement);
+  
+        if (bsOffcanvas) {
+          e.preventDefault();
+  
+          bsOffcanvas.hide();
+  
+          offcanvasElement.addEventListener('hidden.bs.offcanvas', () => {
+            window.location.href = link.href;
+          }, { once: true });
+        }
+      });
+    });
+
+  </script>
+<script src="assets/js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
